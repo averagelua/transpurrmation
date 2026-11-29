@@ -22,9 +22,24 @@ function SelectName.new()
 		gap = 10,
 	})
 
+	self.panel = FlexLove.new({
+		parent = self.window,
+		width = "48%",
+		height = "42%",
+		positioning = "flex",
+		flexDirection = "vertical",
+		justifyContent = "center",
+		alignItems = "center",
+		gap = 9,
+		padding = { top = 18, right = 20, bottom = 18, left = 20 },
+		backgroundColor = Color.new(0.20, 0.21, 0.24, 0.94),
+		borderColor = Color.new(0.62, 0.64, 0.68, 0.95),
+		borderWidth = 2,
+	})
+
 	-- Header
 	FlexLove.new({
-		parent = self.window,
+		parent = self.panel,
 		text = "Select your name:",
 		textAlign = "center",
 		textSize = 35,
@@ -36,7 +51,7 @@ function SelectName.new()
 	-- Name input
 	local NameInput = FlexLove.new({
 		editable = true,
-		parent = self.window,
+		parent = self.panel,
 		text = "",
 		textAlign = "center-left",
 		textSize = "md",
@@ -46,22 +61,28 @@ function SelectName.new()
 		onEnter = SubmitName,
 	})
 
+	self.status = FlexLove.new({
+		parent = self.panel,
+		text = "Choose a unique username.",
+		textAlign = "center",
+		textSize = 15,
+		width = "100%",
+		textColor = Color.new(1, 0.86, 0.52, 1),
+	})
+
 	function SubmitName()
-		if #NameInput.text == 0 then
-			return
-		end
 		GameController.selectName(NameInput.text)
 	end
 
 	-- Submit button
 	FlexLove.new({
-		parent = self.window,
+		parent = self.panel,
 		text = "Submit",
 		textAlign = "center",
 		backgroundColor = Color.new(1, 1, 1, 1),
 		textColor = Color.new(0, 0, 0, 1),
-		width = "10%",
-		height = "3%",
+		width = "30%",
+		height = "12%",
 		textSize = 15,
 		onEvent = function(element, event)
 			if event.type == "click" then
@@ -73,11 +94,21 @@ function SelectName.new()
 	return self
 end
 
-function SelectName:destroy()
-	self.window:destroy()
-	for k in pairs(self) do
-		self[k] = nil
+function SelectName:SetStatus(Message)
+	if self.status then
+		self.status.text = Message or ""
 	end
+end
+
+function SelectName:destroy()
+	FlexLove.clearFocus()
+	if self.window then
+		self.window:destroy()
+		self.window = nil
+	end
+	self.panel = nil
+	self.input = nil
+	self.status = nil
 end
 
 return SelectName
