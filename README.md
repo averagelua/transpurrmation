@@ -1,6 +1,8 @@
 ## About
 Transpurrmation! is a networked multiplayer game about collecting fish and helping your fellow cats. The game is written with Lua using the Love2D game library, as well as a few other tools.
 
+![](demo.gif)
+
 ## Process
 
 I began this project by deciding that I wanted to use Lua as my programming language. I researched different tools and frameworks for game development in Lua and came across Love2D, which seemed like a great fit the project.
