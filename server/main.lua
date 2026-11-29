@@ -55,10 +55,9 @@ When a player reports having touched the home
 - Send a chat message announcing that '[their-selected-username] just collected the fish!' with a special server color
 
 Types of Shaman objects:
-Plank (Anchored)
-Box (Light)
-Anvil (Heavy)
-Balloon (Floats)
+Plank
+Box
+Wedge
 
 ---
 
