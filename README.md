@@ -53,8 +53,8 @@ transpurrmation/
 
 ### Prerequisites
 
-- [Love2D](https://love2d.org/) installed on your system.
-- [Git](https://git-scm.com/) installed to clone the repository.
+- [Love2D](https://love2d.org/)
+- [Git](https://git-scm.com/)
 
 ### Installation
 
@@ -64,7 +64,7 @@ transpurrmation/
    git clone https://github.com/averagelua/transpurrmation.git
    ```
 
-2. Navigate into the project directory:
+2. Open the project directory:
 
    ```bash
    cd transpurrmation
@@ -86,4 +86,4 @@ The game requires both the server and client to be running.
    love client
    ```
 
-You can launch additional client instances to test multiplayer functionality. By default, the client connects to a server running locally at `localhost:22122`.
+You can launch additional client instances to test multiplayer functionality. By default, the client connects to a server running at `localhost:22122`.
