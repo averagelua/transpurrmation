@@ -11,6 +11,10 @@ function ScreenController.hideScreen()
 	end
 end
 
+function ScreenController.getCurrentScreen()
+	return CurrentScreen
+end
+
 function ScreenController.setScreen(ScreenName)
 	print("Setting CurrentScreen to " .. ScreenName)
 	if CurrentScreen then
