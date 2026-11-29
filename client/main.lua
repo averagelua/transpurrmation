@@ -23,13 +23,16 @@ function love.draw()
 	FlexLove.draw()
 end
 
+function love.mousepressed(x, y, button)
+	if button == 1 then
+		GameController.tryPlaceShamanObject(x, y)
+	end
+end
+
 function love.quit()
 	GameController.disconnect()
 end
 
--- Wire these hooks to enable responsive layout, text input, scrolling,
--- keyboard navigation, and touch. Each FlexLove.* function here mirrors
--- the corresponding love callback and is safe to call even if unused.
 function love.resize()
 	FlexLove.resize()
 end
@@ -37,6 +40,11 @@ function love.textinput(text)
 	FlexLove.textinput(text)
 end
 function love.keypressed(key, sc, rep)
+	if key == "return" then
+		GameController.focusChatInputOnEnter()
+	elseif key == "r" then
+		GameController.rotateShamanObject()
+	end
 	FlexLove.keypressed(key, sc, rep)
 end
 function love.wheelmoved(dx, dy)
