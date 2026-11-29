@@ -9,11 +9,10 @@ local currentWorld = nil
 
 function WorldController.destroyMap()
 	if currentMap then
-		-- currentMap:destroy()
 		currentMap = nil
 	end
 	if currentWorld then
-		-- currentWorld:destroy()
+		currentWorld:destroy()
 		currentWorld = nil
 	end
 end
@@ -64,7 +63,7 @@ function WorldController.loadMap(map)
 			local r = sprite.r
 
 			if sprite.CharacterData.hasFish then
-				-- TODO: draw fish if character has
+				-- TODO: draw fish sprite on character if has
 			end
 
 			love.graphics.draw(sprite.CharacterData.image, x, y, r, 3, 3) -- draw sprite image
