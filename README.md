@@ -15,12 +15,12 @@ Overall, this project gave me valuable experience working with Lua, exploring ne
 
 ## Tools/Libraries
 
-- **[Lua](https://www.lua.org/)** – Main programming language.
-- **[Love2D](https://love2d.org/)** – Game development framework.
-- **[Tiled Map Editor](https://www.mapeditor.org/)** – Used to design and create game maps.
-- **[sock.lua](https://github.com/camchenry/sock.lua)** – Multiplayer networking library.
-- **[FlexLove](https://github.com/mikefreno/FlexLove)** – Used to build and manage the game's user interface.
-- **[STI (Simple-Tiled-Implementation)](https://github.com/karai17/Simple-Tiled-Implementation)** – Used to load and render Tiled maps.
+- [Lua](https://www.lua.org/) – Main programming language.
+- [Love2D](https://love2d.org/) – Game development framework.
+- [Tiled Map Editor](https://www.mapeditor.org/) – Used to design and create game maps.
+- [sock.lua](https://github.com/camchenry/sock.lua) – Multiplayer networking library.
+- [FlexLove](https://github.com/mikefreno/FlexLove) – Used to build and manage the game's user interface.
+- [STI (Simple-Tiled-Implementation)](https://github.com/karai17/Simple-Tiled-Implementation) – Used to load and render Tiled maps.
 
 ## Project Structure
 
@@ -45,9 +45,9 @@ transpurrmation/
 │   └── libs/            # Shared networking and utility libraries
 ```
 
-- **client/** – Contains everything related to the player's game experience, including graphics, gameplay logic, menus, and UI.
-- **server/** – Handles multiplayer functionality, server-side game logic, and map data.
-- **shared/** – Contains libraries and utilities used by both the client and server.
+- client/ – Contains everything related to the player's game experience, including graphics, gameplay logic, menus, and UI.
+- server/ – Handles multiplayer functionality, server-side game logic, and map data.
+- shared/ – Contains libraries and utilities used by both the client and server.
 
 ## Quick Start
 
@@ -74,13 +74,13 @@ transpurrmation/
 
 The game requires both the server and client to be running.
 
-1. **Start the server** in a terminal:
+1. Start the server in a terminal:
 
    ```bash
    love server
    ```
 
-2. **Start the client** in a separate terminal:
+2. Start the client in a separate terminal:
 
    ```bash
    love client
