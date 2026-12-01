@@ -63,7 +63,7 @@ local function CreateChatBox()
 		return
 	end
 
-	ChatBox = ChatBoxModule.new(GameController.sendChat)
+	ChatBox = ScreenController.createComponent("ChatBox", GameController.sendChat)
 	for _, Message in ipairs(RecentMessages) do
 		ChatBox:AddMessage(Message)
 	end
@@ -117,7 +117,7 @@ local function CreateShamanPanel()
 	ShamanObjectRotation = 0
 	ShamanCooldownRemaining = 0
 
-	ShamanPanel = ShamanPanelModule.new(function(ObjectType)
+	ShamanPanel = ScreenController.createComponent("ShamanPanel", function(ObjectType)
 		GameController.selectShamanObject(ObjectType)
 	end)
 	ShamanPanel:SetCooldown(0, SHAMAN_OBJECT_COOLDOWN)
