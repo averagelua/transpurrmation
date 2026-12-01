@@ -43,7 +43,9 @@ function love.keypressed(key, sc, rep)
 	if key == "return" then
 		GameController.focusChatInputOnEnter()
 	elseif key == "r" then
-		GameController.rotateShamanObject()
+		if not WorldController.inputBlockedCallback or not WorldController.inputBlockedCallback() then
+			GameController.rotateShamanObject()
+		end
 	end
 	FlexLove.keypressed(key, sc, rep)
 end
