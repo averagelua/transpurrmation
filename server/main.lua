@@ -38,8 +38,6 @@ When a player disconnects or dies
 - Remove them from the characters
 - If the current characters (alive) are 0, end the round (go to round end proceedure)
 
--- TODO:
-
 When receiving a shaman command to place an object
 - Check that the client actually owns the shaman
 - register the placed object in a list on the server
@@ -75,6 +73,7 @@ Begin the gameloop cycle again
 local sock = require("shared.libs.sock")
 local tableutil = require("shared.libs.tableutil")
 local MapCollision = require("shared.libs.MapCollision")
+local BlockedWordList = require("server.config.BlockedWordList")
 
 local MAPS_DIRECTORY = "maps"
 local ROUND_LENGTH = 120 -- 2 minutes
@@ -332,8 +331,15 @@ local function FilterMessage(Message)
 		return nil
 	end
 
-	-- TODO: Add text filter
 	Message = Message:sub(1, MAX_CHAT_LENGTH)
+
+	-- Check for blocked words
+	local MessageLowered = Message:lower()
+	for _, BlockedWord in ipairs(BlockedWordList) do
+		if BlockedWord == MessageLowered then
+			return nil
+		end
+	end
 
 	if Message == "" then
 		return nil
