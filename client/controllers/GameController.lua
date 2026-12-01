@@ -15,13 +15,12 @@ local Client = nil
 local IsConnected = false
 local ShouldDestroyClient = false
 local UsernameAccepted = false
-local UsernameRequestInFlight = false
 local PendingUsername = nil
 local RoundTimer = nil
 local LatestRoundTime = nil
 local ChatBox = nil
-local ShamanPanel = nil
 local RecentMessages = {}
+local ShamanPanel = nil
 local PositionSendAccumulator = 0
 local SelectedShamanObject = "plank"
 local IsShuttingDown = false
@@ -124,16 +123,10 @@ local function CreateShamanPanel()
 end
 
 local function SendUsername()
-	if not Client or not IsConnected or not PendingUsername or UsernameRequestInFlight then
-		return
-	end
-
-	UsernameRequestInFlight = true
 	Client:send("selectUsername", PendingUsername)
 end
 
 local function HandleUsernameResult(Data)
-	UsernameRequestInFlight = false
 	if type(Data) ~= "table" then
 		return
 	end
@@ -175,7 +168,6 @@ function GameController.selectName(Name)
 	end
 
 	PendingUsername = Name
-	UsernameRequestInFlight = false
 
 	if IsConnected then
 		SendUsername()
@@ -256,7 +248,6 @@ function GameController.start()
 	end
 
 	UsernameAccepted = false
-	UsernameRequestInFlight = false
 	PendingUsername = nil
 	RecentMessages = {}
 	LatestRoundTime = nil
@@ -268,7 +259,6 @@ function GameController.start()
 	Client:on("connect", function(data)
 		print("Client connected to the server.")
 		IsConnected = true
-		SendUsername()
 	end)
 
 	Client:on("disconnect", function(data)
@@ -284,7 +274,6 @@ function GameController.start()
 		DestroyRoundTimer()
 		LatestRoundTime = nil
 		UsernameAccepted = false
-		UsernameRequestInFlight = false
 		PendingUsername = nil
 
 		ScreenController.setScreen("MainMenu")
@@ -441,7 +430,6 @@ function GameController.disconnect()
 	IsShuttingDown = true
 	DestroyNetworkClient(true)
 	UsernameAccepted = false
-	UsernameRequestInFlight = false
 	PendingUsername = nil
 	LatestRoundTime = nil
 	WorldController.roundEnded()
