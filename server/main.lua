@@ -362,7 +362,6 @@ local function PlaceShamanObject(Client, Data)
 	if not CharacterData or not CharacterData.isShaman then
 		Client:send("shamanObjectResult", {
 			ok = false,
-			message = "Only the shaman can place objects.",
 		})
 		return
 	end
@@ -393,7 +392,6 @@ local function PlaceShamanObject(Client, Data)
 	if not IsValidPlacement then
 		Client:send("shamanObjectResult", {
 			ok = false,
-			message = PlacementError or "That placement is not valid.",
 		})
 		return
 	end
@@ -405,7 +403,6 @@ local function PlaceShamanObject(Client, Data)
 		Client:send("shamanObjectResult", {
 			ok = false,
 			cooldownRemaining = Remaining,
-			message = ("Cooldown: %.2fs"):format(Remaining),
 		})
 		return
 	end
@@ -417,7 +414,6 @@ local function PlaceShamanObject(Client, Data)
 	if ObjectCount >= MAX_SHAMAN_OBJECTS then
 		Client:send("shamanObjectResult", {
 			ok = false,
-			message = "The shaman object limit has been reached.",
 		})
 		return
 	end
@@ -438,7 +434,6 @@ local function PlaceShamanObject(Client, Data)
 	Client:send("shamanObjectResult", {
 		ok = true,
 		cooldown = SHAMAN_OBJECT_COOLDOWN,
-		message = "Object placed.",
 	})
 end
 
@@ -455,8 +450,6 @@ local function FindMapLocations(MapData)
 					local ObjectHeight = Object.height or 0
 					local CenterY = Object.y + ObjectHeight / 2
 
-					-- Tiled tile-objects (gid) are anchored at their bottom-left;
-					-- rectangle/ellipse objects are anchored at their top-left.
 					if Object.gid then
 						CenterY = Object.y - ObjectHeight / 2
 					end

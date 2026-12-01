@@ -10,8 +10,8 @@ roundEnded () -> Clean up all round related game objects
 createMessage (characterId, message) -> Create a message for the characterId
 playerDied () -> Notify the player that they died
 usernameResult (boolean, string, string) -> Display result of proposed username
-createShamanObject (id, type, x, y, rotation) -> Creates a shaman object
-shamanObjectResult (boolean, string, int, int) -> Reports result of attempting to create shaman object
+createShamanObject ({id, type, x, y, rotation}) -> Creates a shaman object
+shamanObjectResult ({ok = boolean, cooldown = int}) -> Reports result of attempting to create shaman object
 
 Client -> Server:
 selectUsername (string) -> Informs the server of your selected username
