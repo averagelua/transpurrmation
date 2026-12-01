@@ -18,10 +18,6 @@ local shamanObjects = {}
 local catImage = nil
 local fishImage = nil
 local fishImageChecked = false
-local physicsAccumulator = 0
-
-local PHYSICS_STEP = 1 / 60
-local SPRITE_SCALE = 3
 
 local SHAMAN_OBJECT_DEFINITIONS = MapCollision.OBJECT_DEFINITIONS
 
@@ -253,7 +249,6 @@ function WorldController.destroyMap()
 	currentMapData = nil
 	terrainPolygons = {}
 	placementPreview = nil
-	physicsAccumulator = 0
 end
 
 function WorldController.addCharacter(CharacterData, IsSelf)
@@ -450,11 +445,7 @@ function WorldController.update(dt)
 			WorldController.currentCharacterController:Update(dt)
 		end
 
-		physicsAccumulator = physicsAccumulator + math.min(dt, 0.1)
-		while physicsAccumulator >= PHYSICS_STEP do
-			currentWorld:update(PHYSICS_STEP)
-			physicsAccumulator = physicsAccumulator - PHYSICS_STEP
-		end
+		currentWorld:update(dt)
 
 		if WorldController.currentCharacterController then
 			WorldController.currentCharacterController:SyncPosition()
@@ -528,7 +519,6 @@ function WorldController.loadMap(MapData)
 	currentMap:box2d_init(currentWorld)
 
 	CreateSpriteLayer()
-	physicsAccumulator = 0
 end
 
 return WorldController
