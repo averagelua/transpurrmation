@@ -25,9 +25,9 @@ function ScreenController.setScreen(ScreenName)
 	CurrentScreen = ScreenModule.new()
 end
 
-function ScreenController.createComponent(ComponentName)
+function ScreenController.createComponent(ComponentName, ...)
 	local ComponentModule = require(ComponentsContainerDirectory .. "." .. ComponentName)
-	return ComponentModule.new()
+	return ComponentModule.new(...)
 end
 
 function ScreenController.init() end
