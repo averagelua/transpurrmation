@@ -136,9 +136,7 @@ local function HandleUsernameResult(Data)
 		PendingUsername = nil
 		ScreenController.hideScreen()
 		CreateChatBox()
-		-- if ChatBox and Data.message then
-		-- 	ChatBox:SetSystemNotice(Data.message)
-		-- end
+
 		if LatestRoundTime ~= nil then
 			UpdateRoundTimer(LatestRoundTime)
 		end

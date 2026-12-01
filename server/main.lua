@@ -290,10 +290,6 @@ end
 
 local function SelectUsername(Client, Username)
 	if ClientCharacterNames[Client] ~= nil then
-		Client:send("usernameResult", {
-			ok = false,
-			message = "You have already selected a username.",
-		})
 		return
 	end
 
@@ -321,8 +317,6 @@ local function SelectUsername(Client, Username)
 	Client:send("usernameResult", {
 		ok = true,
 		name = ValidUsername,
-		message = RoundIsOngoing and "Username accepted. You'll join when the next round begins."
-			or "Username accepted. Waiting for the next round...",
 	})
 end
 
