@@ -61,15 +61,6 @@ function SelectName.new()
 		onEnter = SubmitName,
 	})
 
-	self.status = FlexLove.new({
-		parent = self.panel,
-		text = "Choose a unique username.",
-		textAlign = "center",
-		textSize = 15,
-		width = "100%",
-		textColor = Color.new(1, 0.86, 0.52, 1),
-	})
-
 	function SubmitName()
 		GameController.selectName(NameInput.text)
 	end
@@ -96,8 +87,17 @@ end
 
 function SelectName:SetStatus(Message)
 	if self.status then
-		self.status.text = Message or ""
+		self.status:destroy()
 	end
+
+	self.status = FlexLove.new({
+		parent = self.panel,
+		text = Message,
+		textAlign = "center",
+		textSize = 15,
+		width = "100%",
+		textColor = Color.new(1, 0.86, 0.52, 1),
+	})
 end
 
 function SelectName:destroy()
