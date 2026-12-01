@@ -13,7 +13,7 @@ function ShamanPanel.new(OnSelectObject)
 		x = "72%",
 		y = "1%",
 		z = 1100,
-		width = "27%",
+		width = "25%",
 		height = "25%",
 		positioning = "flex",
 		flexDirection = "vertical",
@@ -21,9 +21,18 @@ function ShamanPanel.new(OnSelectObject)
 		alignItems = "center",
 		gap = 2,
 		padding = { top = 4, right = 6, bottom = 4, left = 6 },
-		backgroundColor = Color.new(0.08, 0.09, 0.13, 0.92),
+		backgroundColor = Color.new(0.06, 0.07, 0.10, 0.78),
 		borderColor = Color.new(1, 0.82, 0.35, 0.9),
 		borderWidth = 2,
+	})
+
+	self.hintText = FlexLove.new({
+		text = "Press 'r' to rotate object",
+		x = "72%",
+		y = "27%",
+		width = "25%",
+		textAlign = "center-center",
+		textSize = 15,
 	})
 
 	FlexLove.new({
@@ -33,7 +42,7 @@ function ShamanPanel.new(OnSelectObject)
 		textSize = 16,
 		width = "100%",
 		height = "18%",
-		textColor = Color.new(1, 0.88, 0.54, 1),
+		textColor = Color.new(1, 1, 1),
 	})
 
 	self.cooldownContainer = FlexLove.new({
@@ -69,7 +78,7 @@ function ShamanPanel.new(OnSelectObject)
 		local Button = FlexLove.new({
 			parent = self.objectRow,
 			text = Label,
-			textAlign = "center",
+			textAlign = "center-center",
 			textSize = 15,
 			width = "31%",
 			height = "90%",
@@ -121,6 +130,10 @@ function ShamanPanel:Destroy()
 	if self.container then
 		self.container:destroy()
 		self.container = nil
+	end
+	if self.hintText then
+		self.hintText:destroy()
+		self.hintText = nil
 	end
 	self.objectButtons = {}
 	self.objectRow = nil
